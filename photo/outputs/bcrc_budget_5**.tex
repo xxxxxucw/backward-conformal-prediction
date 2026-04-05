@@ -1,0 +1,20 @@
+\begin{table}[t] 
+\centering 
+\small 
+\begin{tabular}{lcccccc} 
+\toprule 
+\multicolumn{7}{c}{Hard Budget Constraint $T = 5$} \\ 
+\midrule 
+Model & Predictor & Size & Emp. Risk & BVR & $\mathbb{E}[\hat{\alpha}_T]$ & $\hat{\alpha}_{\text{LOO}}$ \\ 
+\midrule 
+ ResNet18 & Top-K &  5.91 &  0.101 &  0.915 &  - & - \\ 
+ ResNet18 & Naive &  16.50 &  0.105 &  0.310 &  - & - \\ 
+ ResNet18 & APS &  16.80 &  0.101 &  0.312 &  - & - \\ 
+ ResNet18 & RAPS &  4.63 &  0.100 &  0.548 &  - & - \\ 
+ ResNet18 & BCRC &  5.00 &  0.121 &  0.000 &  0.428 & 0.427 \\ 
+\midrule 
+\bottomrule 
+\end{tabular} 
+\caption{\textbf{Test-time Calibration Results under Hard Budget.} Empirical Risk represents the actual miscoverage rate. To achieve the target risk $\alpha=0.1$, all traditional methods (Top-K, Naive, APS, RAPS) generate prediction sets that significantly violate the strict hard budget $T$ (exhibiting high BVR). In contrast, BCRC strictly respects the budget (BVR=0) while providing theoretically sound adaptive risk certificates ($\mathbb{E}[\hat{\alpha}_T]$) and accurate pre-deployment estimates ($\hat{\alpha}_{\text{LOO}}$).} 
+\label{table:bcrc_results} 
+\end{table} 

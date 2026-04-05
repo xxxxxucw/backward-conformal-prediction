@@ -1,0 +1,68 @@
+\begin{table}[t] 
+\centering 
+\small 
+\begin{tabular}{lcccccc} 
+\toprule 
+\multicolumn{7}{c}{Hard Budget Constraint $T = 5$} \\ 
+\midrule 
+Model & Predictor & Size & Emp. Risk & BVR & $\mathbb{E}[\hat{\alpha}_T]$ & $\hat{\alpha}_{\text{LOO}}$ \\ 
+\midrule 
+ ResNeXt101 & Top-K &  2.55 &  0.099 &  0.000 &  - & - \\ 
+ ResNeXt101 & Naive &  17.52 &  0.111 &  0.188 &  - & - \\ 
+ ResNeXt101 & APS &  20.61 &  0.097 &  0.202 &  - & - \\ 
+ ResNeXt101 & RAPS &  2.05 &  0.102 &  0.000 &  - & - \\ 
+ ResNeXt101 & BCRC &  5.00 &  0.062 &  0.000 &  0.297 & 0.296 \\ 
+\midrule 
+ ResNet152 & Top-K &  2.74 &  0.101 &  0.000 &  - & - \\ 
+ ResNet152 & Naive &  10.12 &  0.105 &  0.186 &  - & - \\ 
+ ResNet152 & APS &  10.93 &  0.100 &  0.192 &  - & - \\ 
+ ResNet152 & RAPS &  2.18 &  0.100 &  0.000 &  - & - \\ 
+ ResNet152 & BCRC &  5.00 &  0.067 &  0.000 &  0.317 & 0.317 \\ 
+\midrule 
+ ResNet101 & Top-K &  2.91 &  0.101 &  0.000 &  - & - \\ 
+ ResNet101 & Naive &  10.93 &  0.104 &  0.204 &  - & - \\ 
+ ResNet101 & APS &  11.57 &  0.099 &  0.208 &  - & - \\ 
+ ResNet101 & RAPS &  2.36 &  0.100 &  0.011 &  - & - \\ 
+ ResNet101 & BCRC &  5.00 &  0.072 &  0.000 &  0.330 & 0.330 \\ 
+\midrule 
+ ResNet50 & Top-K &  3.36 &  0.101 &  0.000 &  - & - \\ 
+ ResNet50 & Naive &  12.38 &  0.104 &  0.221 &  - & - \\ 
+ ResNet50 & APS &  12.92 &  0.101 &  0.225 &  - & - \\ 
+ ResNet50 & RAPS &  2.70 &  0.099 &  0.000 &  - & - \\ 
+ ResNet50 & BCRC &  5.00 &  0.080 &  0.000 &  0.349 & 0.349 \\ 
+\midrule 
+ ResNet18 & Top-K &  5.92 &  0.101 &  0.922 &  - & - \\ 
+ ResNet18 & Naive &  15.93 &  0.108 &  0.306 &  - & - \\ 
+ ResNet18 & APS &  16.87 &  0.101 &  0.314 &  - & - \\ 
+ ResNet18 & RAPS &  4.65 &  0.099 &  0.536 &  - & - \\ 
+ ResNet18 & BCRC &  5.00 &  0.122 &  0.000 &  0.429 & 0.428 \\ 
+\midrule 
+ DenseNet161 & Top-K &  3.00 &  0.100 &  0.000 &  - & - \\ 
+ DenseNet161 & Naive &  12.12 &  0.106 &  0.209 &  - & - \\ 
+ DenseNet161 & APS &  12.70 &  0.101 &  0.215 &  - & - \\ 
+ DenseNet161 & RAPS &  2.45 &  0.101 &  0.005 &  - & - \\ 
+ DenseNet161 & BCRC &  5.00 &  0.074 &  0.000 &  0.337 & 0.337 \\ 
+\midrule 
+ VGG16 & Top-K &  4.94 &  0.100 &  0.000 &  - & - \\ 
+ VGG16 & Naive &  14.12 &  0.104 &  0.280 &  - & - \\ 
+ VGG16 & APS &  14.88 &  0.098 &  0.286 &  - & - \\ 
+ VGG16 & RAPS &  3.77 &  0.100 &  0.186 &  - & - \\ 
+ VGG16 & BCRC &  5.00 &  0.112 &  0.000 &  0.409 & 0.409 \\ 
+\midrule 
+ Inception & Top-K &  6.56 &  0.100 &  1.000 &  - & - \\ 
+ Inception & Naive &  75.12 &  0.116 &  0.319 &  - & - \\ 
+ Inception & APS &  90.39 &  0.099 &  0.345 &  - & - \\ 
+ Inception & RAPS &  5.52 &  0.099 &  0.654 &  - & - \\ 
+ Inception & BCRC &  5.00 &  0.129 &  0.000 &  0.418 & 0.418 \\ 
+\midrule 
+ ShuffleNet & Top-K &  6.83 &  0.102 &  1.000 &  - & - \\ 
+ ShuffleNet & Naive &  29.77 &  0.109 &  0.349 &  - & - \\ 
+ ShuffleNet & APS &  33.52 &  0.100 &  0.362 &  - & - \\ 
+ ShuffleNet & RAPS &  5.43 &  0.098 &  0.574 &  - & - \\ 
+ ShuffleNet & BCRC &  5.00 &  0.129 &  0.000 &  0.419 & 0.418 \\ 
+\midrule 
+\bottomrule 
+\end{tabular} 
+\caption{\textbf{Test-time Calibration Results under Hard Budget.} Empirical Risk represents the actual miscoverage rate. To achieve the target risk $\alpha=0.1$, all traditional methods (Top-K, Naive, APS, RAPS) generate prediction sets that significantly violate the strict hard budget $T$ (exhibiting high BVR). In contrast, BCRC strictly respects the budget (BVR=0) while providing theoretically sound adaptive risk certificates ($\mathbb{E}[\hat{\alpha}_T]$) and accurate pre-deployment estimates ($\hat{\alpha}_{\text{LOO}}$).} 
+\label{table:bcrc_results} 
+\end{table} 
